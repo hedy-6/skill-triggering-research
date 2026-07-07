@@ -73,7 +73,9 @@
 
 官方对 description 的额外要求：非空、无 XML 标签。
 
-### 3.3 description 正反对照（含本地 skill 点评）
+### 3.3 description 正反对照（原理示例 + 社区爆火 skill 实证）
+
+先看抽象的正反原理示例：
 
 ```yaml
 # ❌ 太抽象，无触发条件
@@ -92,10 +94,70 @@ description: Use when tests have race conditions, timing dependencies, or pass/f
 description: Use when using React Router and handling authentication redirects
 ```
 
-**本地 skill 的实测点评：**
+下面用**社区真实爆火 skill** 印证——比自造示例更有说服力（以下 description 均于 2026-07-07 从各仓库联网核实，非杜撰）。
 
-- `workload-score-summary` — ✅ **优秀范本**：场景描述具体 + 明确列出"触发词：工作量统计、积分统计、按人员汇总得分…"。这种把用户可能的原话直接列进去的做法，极大提升召回。
-- `360-sso-login` — ⚠️ **偏弱**："当用户需要实现360内网登录时使用" 触发面太窄。用户很可能说"接入SSO""内网单点登录""统一认证"，都命中不了。建议补触发词：`触发词：SSO、单点登录、内网登录、统一认证、360登录、OAuth内网接入`。
+#### ✅ 黄金标准：Anthropic 官方 4 大文档 skill（`anthropics/skills`）
+
+这 4 个是被社区反复引用的范本，`description` 写法高度一致，可直接当模板：
+
+```yaml
+# pdf —— Use when 开头 + 穷举所有动作 + 扩展名 + "或要求产出一个"
+description: >
+  Use this skill whenever the user wants to do anything with PDF files. This includes
+  reading or extracting text/tables, combining/merging, splitting, rotating pages, adding
+  watermarks, creating new PDFs, filling forms, encrypting/decrypting, extracting images,
+  and OCR on scanned PDFs. If the user mentions a .pdf file or asks to produce one, use this skill.
+
+# docx —— 显式列触发词 + 列"用户会说的成品名" + 显式 Do NOT 划边界
+description: >
+  Use this skill whenever the user wants to create, read, edit, or manipulate Word documents
+  (.docx). Triggers include: any mention of 'Word doc', 'word document', '.docx' ... If the user
+  asks for a 'report', 'memo', 'letter', 'template' as a Word/.docx file, use this skill.
+  Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks.
+```
+
+从这 4 个官方样本能提炼出**本地/自造示例给不出的三条真实经验**：
+
+1. **穷举动作**：把 skill 能干的每件事都列出来（读/合并/拆分/旋转/加水印/OCR…），用户说其中任一动作都能命中。
+2. **铺"文件扩展名 + 用户口语里的成品名"**：不只写 `.docx`，还写 `'Word doc'`、`'report'`、`'memo'`、`'letter'`——这些才是用户真会说的词。
+3. **显式写 `Do NOT use for…` 划边界**：`docx` 明确排除 PDF/spreadsheet，`xlsx` 用一整句排除 Word/HTML/Google Sheets。**顶级 skill 都主动防误触发**——这是原报告和本地样本此前完全没覆盖的一条。
+
+#### ✅ 社区高 star 样本，印证同样原则
+
+```yaml
+# trailofbits/rust-review（安全领域权威）—— Use when 明确 + 精确点出高相关场景
+description: >
+  Performs comprehensive Rust security review ... Use when auditing Rust crates, services, or
+  libraries — particularly those with `unsafe`, FFI, or concurrent code.
+
+# trailofbits/semgrep-rule-creator —— 简洁但触发条件清晰
+description: >
+  Creates custom Semgrep rules ... Use when writing Semgrep rules or building custom static
+  analysis detections.
+```
+
+`rust-review` 的 `particularly those with unsafe/FFI` 是个好技巧：在宽泛触发面里**再点出"最该触发"的高信号场景**，帮助模型在边界情况下正确判断。
+
+#### ⚠️ 连爆火项目也会踩的坑：description 先写"做什么"
+
+即便是收录进 14k star 榜单的社区 skill，也常犯"开头讲做什么、而非何时用"的毛病：
+
+```yaml
+# chrisvoncsefalvay/claude-d3js-skill —— ❌ 开头是"做什么"，不是 Use when
+description: >
+  Creating interactive data visualisations using d3.js. This skill should be used when creating
+  custom charts, graphs, network diagrams ... whether in React, Vue, Svelte, vanilla JavaScript ...
+
+# lackeyjb/playwright-skill —— ⚠️ 前半段先讲功能，后半段才 Use when
+description: >
+  Complete browser automation with Playwright. Auto-detects dev servers, writes clean test
+  scripts to /tmp ... Use when user wants to test websites, automate browser interactions ...
+```
+
+- `d3-viz` 开头 `Creating interactive...` 是描述**功能**，按官方黄金法则应改成 `Use when creating...` 起手。它的可取之处是**显式覆盖了 React/Vue/Svelte/vanilla 多环境**——这一点值得学。
+- `playwright-skill` 前半段像功能广告，好在后半段补齐了 `Use when...` 且铺满关键词（test/automate/screenshot/login flows）。
+
+> **结论：** 官方 4 大 skill 是可直接套用的模板（Use when 起手 + 穷举动作 + 铺口语词/扩展名 + Do NOT 划边界）；社区样本则说明——**"开头别写做什么"这条即便爆火项目也常踩**，恰恰印证了它是最该盯紧的一条。
 
 ### 3.4 name：不只是标签，也是触发信号 + 一组硬约束
 
@@ -270,7 +332,7 @@ name: condition-based-waiting
 - [ ] `name`：动名词/动词优先、能一眼看懂做什么、不用 helper/utils 等空泛名
 - [ ] `description`：第三人称、`Use when…` 开头
 - [ ] `description`：只写触发条件，**不写工作流**
-- [ ] `description`：铺满关键词/触发词/症状/错误信息（本地 `workload-score-summary` 是好榜样）
+- [ ] `description`：铺满关键词/触发词/症状/错误信息（学官方 `pdf`/`docx`：穷举动作 + 铺口语词/扩展名 + `Do NOT use for…` 划边界）
 
 **第 3 步 · 正文（可用）：**
 - [ ] < 500 行；重内容拆文件，引用只一层深
@@ -302,4 +364,7 @@ name: condition-based-waiting
   - `persuasion-principles.md`
 - Cialdini, R. B. (2021). *Influence: The Psychology of Persuasion (New and Expanded).*
 - Meincke, L., Shapiro, D., Duckworth, A. L., Mollick, E., Mollick, L., & Cialdini, R. (2025). *Call Me A Jerk: Persuading AI to Comply with Objectionable Requests.* University of Pennsylvania.（N=28,000，合规率 33% → 72%）
-- 本地 skill 对照样本：`workload-score-summary`、`360-sso-login`、`antd`
+- 社区爆火 skill 对照样本（2026-07-07 联网核实）：
+  - Anthropic 官方 `anthropics/skills`：`pdf` / `docx` / `pptx` / `xlsx`
+  - `trailofbits/skills`（安全，社区权威）：`rust-review` / `semgrep-rule-creator` / `property-based-testing`
+  - `lackeyjb/playwright-skill`、`chrisvoncsefalvay/claude-d3js-skill`（收录于 `travisvn/awesome-claude-skills`，约 14k star 榜单）

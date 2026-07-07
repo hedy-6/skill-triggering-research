@@ -102,6 +102,25 @@ Cursor 有**四种** rule，靠 frontmatter 字段区分，触发方式完全不
 - 文件必须是 `.mdc` 扩展名，放 `.cursor/rules/`（可建子目录）；放成 `.md` 会被直接忽略。
 - "智能触发"型没生效 → 检查 description 是否写了；"文件绑定"型没生效 → 检查 glob 是否真能匹配到你的文件。
 
+**真实爆火样本**（取自 `sanjeed5/awesome-cursor-rules-mdc`，约 3.5k star；`.mdc` 新格式，2026-07-07 联网核实）——它们都是 **Auto Attached（文件绑定）** 型：写了 `globs`，绑定到匹配文件：
+
+```
+---
+# react.mdc —— globs 精确绑定到 React 文件，编辑到它们时自动挂载
+description: Definitive guidelines for writing idiomatic, maintainable, and performant React applications using modern best practices and TypeScript.
+globs: **/*.{jsx,tsx}
+---
+```
+```
+---
+# fastapi.mdc / django.mdc / python.mdc —— 绑定所有 .py
+description: Definitive guidelines for building high-performance, maintainable, and secure FastAPI applications ...
+globs: **/*.py
+---
+```
+
+> 观察：这些爆火 rule 靠 `globs` 做**文件绑定**触发（编辑 `.tsx` 就自动挂 react 规则），不依赖模型语义判断——这正是 Cursor 与 Claude 的关键差异。若你想要"模型按相关性判断再拉进来"（类似 Claude），则改用 **Agent Requested** 型：写好 `description`、留空 `globs`、`alwaysApply: false`，如下：
+
 ```
 ---
 description: 团队 API 客户端的调用规范与错误处理约定
@@ -128,6 +147,24 @@ repo/
 ```
 
 > 内容随意（标准 Markdown），常见小节：项目概览、构建/测试命令、代码风格、测试说明、安全注意事项。特别地：**如果你在里面列了测试命令，AI 会去跑它、并在完成任务前修好失败**。
+
+**真实爆火样本**（`openai/agents.md` 标准官方仓库自身的 AGENTS.md，2026-07-07 联网核实）——注意它就是纯 Markdown、无 frontmatter，用**祈使句 + 讲原因**来约束行为：
+
+```markdown
+# AGENTS Guidelines for This Repository
+
+This repository contains a Next.js application ... please follow the guidelines below
+so that ... Hot Module Replacement (HMR) continues to work smoothly.
+
+## 1. Use the Development Server, **not** `npm run build`
+
+* **Always use `npm run dev`** while iterating on the application. This starts Next.js
+  in development mode with hot-reload enabled.
+* **Do _not_ run `npm run build` inside the agent session.** Running the production build
+  ... disables hot reload and can leave the development server in an inconsistent state ...
+```
+
+> 观察：这份权威样本印证了两点——① AGENTS.md **无任何元数据**，触发靠"放在仓库里 + 就近"；② 行为约束用了第三部分讲的**权威语气（Always / Do not）+ 解释为什么**（会破坏 HMR），这比软性建议有效得多。
 
 ---
 
@@ -246,6 +283,11 @@ repo/
 - Cursor Rules 官方文档：https://cursor.com/docs/context/rules
 - AGENTS.md 开放标准：https://agents.md
 - Anthropic Skill authoring best practices：https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+
+**真实爆火样本来源（2026-07-07 联网核实）：**
+- Claude Skill：`anthropics/skills`（官方 pdf/docx/pptx/xlsx）、`trailofbits/skills`（安全）、`lackeyjb/playwright-skill`、`chrisvoncsefalvay/claude-d3js-skill`
+- Cursor Rules：`sanjeed5/awesome-cursor-rules-mdc`（~3.5k star，.mdc 格式）、`PatrickJS/awesome-cursorrules`（~40k star）
+- AGENTS.md：`openai/agents.md`（标准官方仓库自身）、`trailofbits/skills` 根 AGENTS.md
 
 **研究引用：**
 - Meincke, L., Shapiro, D., Duckworth, A. L., Mollick, E., Mollick, L., & Cialdini, R. (2025). *Call Me A Jerk: Persuading AI to Comply with Objectionable Requests.* University of Pennsylvania.（N=28,000，合规率 33% → 72%）
