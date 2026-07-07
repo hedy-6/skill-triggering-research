@@ -1,33 +1,42 @@
 # Skill 触发与调优 · 调研资料目录
 
-本目录汇总了关于「如何让 Claude Skill 更好地被触发、如何系统性调优与压力测试」的调研报告和权威原始资料（含中文翻译）。
+本目录汇总了「如何让 AI 编码工具可靠地用上团队知识/流程」的指南、调研报告和权威原始资料（含中文翻译）。
 
 调研日期：2026-07-07
+
+> **从哪开始读：**
+> - 想要**面向团队、覆盖 Claude / Cursor / Codex 三家**的实操指南 → 读 **`团队跨工具指南-让AI可靠用上你的知识.md`**（主产出）。
+> - 想深挖 **Claude Skill** 的机制细节 → 读 `skill触发与调优调研报告.md`（Claude 深度附录）。
 
 ## 目录结构
 
 ```
 skill-triggering-research/
-├── README.md                                  ← 本文件（索引）
-├── skill触发与调优调研报告.md                  ← 综合调研报告（核心产出）
+├── README.md                                     ← 本文件（索引）
+├── 团队跨工具指南-让AI可靠用上你的知识.md          ← ★ 主产出：跨工具团队指南（Claude/Cursor/Codex）
 │
-├── skill-authoring-best-practices.md          ← Anthropic 官方文档（英文原文）
-├── skill-authoring-best-practices.zh-CN.md    ← 官方文档（中文翻译）
+├── skill触发与调优调研报告.md                      ← Claude Skill 深度附录（触发/调优/压测全细节）
 │
-└── superpowers-writing-skills/                ← Superpowers 的 writing-skills skill 及附属文档
-    ├── writing-skills.SKILL.md                 （英文原文）
-    ├── writing-skills.SKILL.zh-CN.md           （中文翻译）
-    ├── testing-skills-with-subagents.md        （英文原文）
-    ├── testing-skills-with-subagents.zh-CN.md  （中文翻译）
-    ├── persuasion-principles.md                （英文原文）
-    ├── persuasion-principles.zh-CN.md          （中文翻译）
-    └── anthropic-best-practices.md             （英文原文，内容同官方文档，未单独翻译）
+├── skill-authoring-best-practices.md             ← Anthropic 官方文档（英文原文）
+├── skill-authoring-best-practices.zh-CN.md       ← 官方文档（中文翻译）
+│
+└── superpowers-writing-skills/                   ← Superpowers 的 writing-skills skill 及附属文档
+    ├── writing-skills.SKILL.md                    （英文原文）
+    ├── writing-skills.SKILL.zh-CN.md              （中文翻译）
+    ├── testing-skills-with-subagents.md           （英文原文）
+    ├── testing-skills-with-subagents.zh-CN.md     （中文翻译）
+    ├── persuasion-principles.md                   （英文原文）
+    ├── persuasion-principles.zh-CN.md             （中文翻译）
+    └── anthropic-best-practices.md                （英文原文，内容同官方文档，未单独翻译）
 ```
 
 ## 各文件说明
 
-### 综合报告
-- **skill触发与调优调研报告.md** — 从三份原始资料提炼的调研报告。涵盖触发机制、description 调优、正文调优、subagent 压力测试（反扑）、说服力原则、"形式匹配失败类型"等，含落地检查清单。**建议先读这份。**
+### 主产出：跨工具团队指南
+- **团队跨工具指南-让AI可靠用上你的知识.md** — 面向团队的实操指南。双层结构：**原则层**（工具无关的三关——触发/可用/可靠）+ **落地层**（Claude Skill / Cursor Rules / Codex AGENTS.md 各自怎么做）。三家机制已联网核实。**团队成员先读这份。**
+
+### Claude 深度附录
+- **skill触发与调优调研报告.md** — Claude Skill 的完整深度细节：触发机制、name+description 调优、subagent 压力测试（反扑）、说服力原则、"形式匹配失败类型"，含落地检查清单。是上面指南"Claude 落地列"的展开。
 
 ### Anthropic 官方文档
 - **skill-authoring-best-practices** — 官方《Skill authoring best practices》。侧重简洁性、渐进式披露、自由度、工作流、评测驱动开发、可执行脚本等工程化最佳实践。
