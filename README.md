@@ -4,18 +4,14 @@
 
 调研日期：2026-07-07
 
-> **从哪开始读：**
-> - 想要**面向团队、覆盖 Claude / Cursor / Codex 三家**的实操指南 → 读 **`团队跨工具指南-让AI可靠用上你的知识.md`**（主产出）。
-> - 想深挖 **Claude Skill** 的机制细节 → 读 `skill触发与调优调研报告.md`（Claude 深度附录）。
+> **从哪开始读：** 直接读 **`skill触发与调优调研报告.md`**——它是唯一主产出，以 Claude Skill 为主线，并含 **Cursor / Codex 跨工具对比**（第四章）。其余文件是它引用的原始资料与翻译。
 
 ## 目录结构
 
 ```
 skill-triggering-research/
 ├── README.md                                     ← 本文件（索引）
-├── 团队跨工具指南-让AI可靠用上你的知识.md          ← ★ 主产出：跨工具团队指南（Claude/Cursor/Codex）
-│
-├── skill触发与调优调研报告.md                      ← Claude Skill 深度附录（触发/调优/压测全细节）
+├── skill触发与调优调研报告.md                      ← ★ 主产出：Claude 为主 + Cursor/Codex 跨工具对比
 │
 ├── skill-authoring-best-practices.md             ← Anthropic 官方文档（英文原文）
 ├── skill-authoring-best-practices.zh-CN.md       ← 官方文档（中文翻译）
@@ -32,11 +28,8 @@ skill-triggering-research/
 
 ## 各文件说明
 
-### 主产出：跨工具团队指南
-- **团队跨工具指南-让AI可靠用上你的知识.md** — 面向团队的实操指南。双层结构：**原则层**（工具无关的三关——触发/可用/可靠）+ **落地层**（Claude Skill / Cursor Rules / Codex AGENTS.md 各自怎么做）。三家机制已联网核实。**团队成员先读这份。**
-
-### Claude 深度附录
-- **skill触发与调优调研报告.md** — Claude Skill 的完整深度细节：触发机制、name+description 调优、subagent 压力测试（反扑）、说服力原则、"形式匹配失败类型"，含落地检查清单。是上面指南"Claude 落地列"的展开。
+### 主产出：调研报告（Claude 为主 + 跨工具对比）
+- **skill触发与调优调研报告.md** — 唯一主产出。以 Claude Skill 为主线，讲透"触发（第二、三章）/ 可用（第五章）/ 可靠（第六~八章）"三关；第四章横向对比 **Cursor Rules 与 Codex AGENTS.md** 的机制差异。全程用**社区爆火 skill 真实样本**佐证，含落地检查清单。**先读这份。**
 
 ### Anthropic 官方文档
 - **skill-authoring-best-practices** — 官方《Skill authoring best practices》。侧重简洁性、渐进式披露、自由度、工作流、评测驱动开发、可执行脚本等工程化最佳实践。
