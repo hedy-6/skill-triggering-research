@@ -1,0 +1,18 @@
+title: Skill 触发与调优调研
+description: Claude Skill 触发机制、调优方法与跨工具（Cursor / Codex）对比调研报告
+theme: jekyll-theme-cayman
+
+# 中文与代码高亮
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# 排除不需要发布的目录/文件
+exclude:
+  - superpowers-writing-skills/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+
+# 站点相对路径由 GitHub Pages 自动注入，无需手写 baseurl

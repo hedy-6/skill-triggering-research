@@ -1,3 +1,8 @@
+---
+title: Skill authoring best practices
+permalink: /skill-authoring-best-practices.html
+---
+
 # Skill authoring best practices
 
 > 来源：Anthropic 官方文档

@@ -1,3 +1,8 @@
+---
+title: Skill 编写最佳实践（中文译本）
+permalink: /skill-authoring-best-practices.zh-CN.html
+---
+
 # Skill 编写最佳实践（官方文档中文翻译）
 
 > 来源：Anthropic 官方文档《Skill authoring best practices》
