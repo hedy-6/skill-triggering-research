@@ -14,8 +14,8 @@ title: Skill 触发与调优调研
 - **[🚀 上手指南：在你的 AI 工具里落地](setup.html)**
   一段话让任意 AI 工具自动按本报告标准帮你生成/优化 skill。
 
-- **[Skill 触发与调优调研报告（含 Cursor / Codex 跨工具对比）](report.html)**
-  以 Claude Skill 为主线，横向对比 Cursor Rules 与 Codex AGENTS.md 的机制差异。
+- **[Skill 触发与调优调研报告](report.html)**
+  以 Claude Skill 为主线，讲透"触发 / 可用 / 可靠"三关。
 
 - **[Skill Authoring Best Practices（英文原文）](skill-authoring-best-practices.html)**
   Anthropic 官方 Skill 撰写最佳实践。

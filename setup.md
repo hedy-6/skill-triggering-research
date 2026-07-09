@@ -48,7 +48,7 @@ curl -s https://hedy-6.github.io/skill-triggering-research/rules.txt
 
 先判断我用的是哪个工具，再按对应方式落地：
 - Claude Code：在 ~/.claude/skills/ 下创建 authoring-skills/SKILL.md，description 用 "Use when the user is writing, creating, or optimizing a skill/SKILL.md, or authoring rules/AGENTS.md conventions" 起手（第三人称、只写何时用、不写工作流），正文放下面【规范正文】。
-- Codex：在项目根或 ~/.codex/ 的 AGENTS.md 追加一节，用祈使句写下面【规范正文】。
+- Codex：Codex 也有 skill 机制、同样靠 description 语义触发（与 Claude 几乎同构）。首选装成 skill：在 `$HOME/.agents/skills/` 下建 authoring-skills/SKILL.md（用户级；项目级放仓库内沿途的 `.agents/skills/`），description 同上 Use when 句式，正文放下面【规范正文】，并在 `~/.codex/config.toml` 确认已启用 skills。若希望它每次会话都常驻，也可改为在 AGENTS.md 追加一节（祈使句写）。
 - Cursor：在 .cursor/rules/ 下建 skill-authoring.mdc（alwaysApply: false、写 description、留空 globs），正文放下面【规范正文】。
 - 其它：写进它"始终生效的全局规则"文件。
 装好后一句话告诉我：装在哪、怎样自动触发。
@@ -88,15 +88,18 @@ curl -s https://hedy-6.github.io/skill-triggering-research/rules.txt
 
 ## 为什么不同工具入口不一样
 
-这套规则**能否自动触发，三个工具的机制根本不同**（详见报告[第四章](report.html)）：
+这套规则装在哪、靠什么自动生效，各工具略有差异——但**主流 coding agent 的 skill 机制其实高度一致**：都靠模型读 `description` 做语义触发：
 
 | 工具 | 靠什么自动生效 | 装在哪 | 能否只发链接 |
 |---|---|---|---|
 | **Claude Code** | 模型读 `description` 语义判断 | `~/.claude/skills/authoring-skills/SKILL.md` | ✅ 能 |
-| **Cursor** | 选对 rule 类型（Agent-Requested） | `.cursor/rules/skill-authoring.mdc` | ✅ 基本能 |
-| **Codex** | **目录就近**读最近的 `AGENTS.md`（不看描述） | 项目根 / `~/.codex/` 的 `AGENTS.md` | ⚠️ 需先取内容 |
+| **Codex** | 模型读 `description` 语义判断（与 Claude 同构） | `$HOME/.agents/skills/authoring-skills/SKILL.md`（在 `~/.codex/config.toml` 启用 skills） | ⚠️ 需先取内容 |
+| **Cursor** | 选对 rule 类型（Apply Intelligently：写 `description`、留空 `globs`、`alwaysApply:false`） | `.cursor/rules/skill-authoring.mdc` | ✅ 基本能 |
 
-**没有"一个文件到处自动生效"这回事**。上面那句话的巧妙在于：把**同一套规范**交给 AI，让 **AI 自己**按它所在工具的机制落到正确位置。你无需懂三家差异。
+- **Claude 与 Codex 几乎相同**：都装成 skill、都靠 `description` 语义触发，正文可近乎照搬，只是安装目录不同。
+- **Cursor 没有 "skill" 概念**，用 Rules 代替；要拿到同样的"语义触发"，必须选 **Apply Intelligently** 类型（写 `description`、不写 `globs`）——选错类型（设了 glob 或 `alwaysApply:true`）就不会按描述触发。
+
+**没有"一个文件到处自动生效"这回事**。上面那句话的巧妙在于：把**同一套规范**交给 AI，让 **AI 自己**按它所在工具的机制落到正确位置。你无需记住这些差异。
 
 ---
 

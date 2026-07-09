@@ -4,7 +4,7 @@
 【如何落地：先判断我用的是哪个 AI 工具，把下面的规范正文装进对应位置，以后自动遵守】
 - Claude Code：在 ~/.claude/skills/ 下创建 skill：authoring-skills/SKILL.md。
   description 用 "Use when the user is writing, creating, or optimizing a skill/SKILL.md, or authoring rules/AGENTS.md conventions" 起手（第三人称、只写何时用、不写工作流），正文放规范正文。
-- Codex：在项目根目录或 ~/.codex/ 的 AGENTS.md 追加一节 "## 编写 skill / 约定文件时的规范"，用祈使句写，内容为规范正文。
+- Codex：Codex 也有 skill 机制、同样靠 description 语义触发（与 Claude 几乎同构）。首选装成 skill：在 $HOME/.agents/skills/ 下创建 authoring-skills/SKILL.md（用户级；项目级可放仓库内从当前目录到根沿途的 .agents/skills/），description 同上 "Use when…" 句式，正文放规范正文；在 ~/.codex/config.toml 里确认已启用 skills。若你更希望这套规范"每次会话都常驻生效"而非"相关时才触发"，也可改为在项目根或 ~/.codex/ 的 AGENTS.md 追加一节（祈使句写），内容为规范正文。
 - Cursor：在 .cursor/rules/ 下创建 skill-authoring.mdc，设 alwaysApply: false、写好 description（同上 Use when 句式）、留空 globs（Agent-Requested 型），正文放规范正文。
 - 其它工具：找到它"始终生效的项目指令 / 全局规则"文件，把规范正文写进去。
 装好后用一句话告诉我：装在了哪个文件、以后怎样自动触发。
