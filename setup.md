@@ -47,8 +47,8 @@ curl -s https://hedy-6.github.io/skill-triggering-research/rules.txt
 请帮我在【我当前使用的这个 AI 工具】里，永久安装一套"编写/优化 skill（或 rule / AGENTS 约定）时要自动遵守的规范"。以后我让你写或改 skill 时你都自动按它执行，我不必每次说明。
 
 先判断我用的是哪个工具，再按对应方式落地：
-- Claude Code：在 ~/.claude/skills/ 下创建 authoring-skills/SKILL.md，description 用 "Use when the user is writing, creating, or optimizing a skill/SKILL.md, or authoring rules/AGENTS.md conventions" 起手（第三人称、只写何时用、不写工作流），正文放下面【规范正文】。
-- Codex：Codex 也有 skill 机制、同样靠 description 语义触发（与 Claude 几乎同构）。首选装成 skill：在 `$HOME/.agents/skills/` 下建 authoring-skills/SKILL.md（用户级；项目级放仓库内沿途的 `.agents/skills/`），description 同上 Use when 句式，正文放下面【规范正文】，并在 `~/.codex/config.toml` 确认已启用 skills。若希望它每次会话都常驻，也可改为在 AGENTS.md 追加一节（祈使句写）。
+- Claude Code：在 ~/.claude/skills/ 下创建 writing-skills-guide/SKILL.md，description 用 "Use when the user is writing, creating, or optimizing a skill/SKILL.md, or authoring rules/AGENTS.md conventions" 起手（第三人称、只写何时用、不写工作流），正文放下面【规范正文】。
+- Codex：Codex 也有 skill 机制、同样靠 description 语义触发（与 Claude 几乎同构）。首选装成 skill：在 `$HOME/.agents/skills/` 下建 writing-skills-guide/SKILL.md（用户级；项目级放仓库内沿途的 `.agents/skills/`），description 同上 Use when 句式，正文放下面【规范正文】，并在 `~/.codex/config.toml` 确认已启用 skills。若希望它每次会话都常驻，也可改为在 AGENTS.md 追加一节（祈使句写）。
 - Cursor：在 .cursor/rules/ 下建 skill-authoring.mdc（alwaysApply: false、写 description、留空 globs），正文放下面【规范正文】。
 - 其它：写进它"始终生效的全局规则"文件。
 装好后一句话告诉我：装在哪、怎样自动触发。
@@ -92,8 +92,8 @@ curl -s https://hedy-6.github.io/skill-triggering-research/rules.txt
 
 | 工具 | 靠什么自动生效 | 装在哪 | 能否只发链接 |
 |---|---|---|---|
-| **Claude Code** | 模型读 `description` 语义判断 | `~/.claude/skills/authoring-skills/SKILL.md` | ✅ 能 |
-| **Codex** | 模型读 `description` 语义判断（与 Claude 同构） | `$HOME/.agents/skills/authoring-skills/SKILL.md`（在 `~/.codex/config.toml` 启用 skills） | ⚠️ 需先取内容 |
+| **Claude Code** | 模型读 `description` 语义判断 | `~/.claude/skills/writing-skills-guide/SKILL.md` | ✅ 能 |
+| **Codex** | 模型读 `description` 语义判断（与 Claude 同构） | `$HOME/.agents/skills/writing-skills-guide/SKILL.md`（在 `~/.codex/config.toml` 启用 skills） | ⚠️ 需先取内容 |
 | **Cursor** | 选对 rule 类型（Apply Intelligently：写 `description`、留空 `globs`、`alwaysApply:false`） | `.cursor/rules/skill-authoring.mdc` | ✅ 基本能 |
 
 - **Claude 与 Codex 几乎相同**：都装成 skill、都靠 `description` 语义触发，正文可近乎照搬，只是安装目录不同。

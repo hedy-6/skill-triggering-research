@@ -13,9 +13,9 @@ skill-triggering-research/
 ├── README.md                                     ← 本文件（索引）
 ├── skill触发与调优调研报告.md                      ← ★ 主产出：Claude Skill 触发/可用/可靠三关
 │
-├── templates/                                    ← ★ 成品模板：给专业者的生成器 skill
+├── templates/                                    ← ★ 成品模板：给专业者的写前/写后指南 skill
 │   ├── README.md                                 （怎么装、怎么用）
-│   └── authoring-skills/SKILL.md                 （复制进 skills 目录即用）
+│   └── writing-skills-guide/SKILL.md             （复制进 skills 目录即用）
 │
 ├── setup.md / rules.txt                          ← 落地：让 AI 自动装好这套规范
 │
@@ -37,8 +37,8 @@ skill-triggering-research/
 ### 主产出：调研报告
 - **skill触发与调优调研报告.md** — 唯一主产出。以 Claude Skill 为主线，讲透"触发（第二、三章）/ 可用（第四章）/ 可靠（第五~七章）"三关，并补**评测驱动**（第八章）。全程用**社区爆火 skill 真实样本**佐证，含落地检查清单。**先读这份。**
 
-### 成品模板：给专业者的生成器 skill
-- **templates/authoring-skills/SKILL.md** — 可直接安装的 skill。装进 AI 工具后，说"生成 / 优化一个 XX skill"即自动按报告标准产出 name/description/正文，并给出**三关自查报告**（触发+可用必查、可靠按类型展开）。安装与用法见 `templates/README.md`。
+### 成品模板：给专业者的写前/写后指南 skill
+- **templates/writing-skills-guide/SKILL.md** — 可直接安装的 skill。装进 AI 工具后，说"生成 / 优化 / 调试一个 XX skill"即按**写前→写后**两阶段引导：写前（看失败/定类型/name/description/正文规划），写后（静态自查/带对照组评测/调试归因/纪律型迭代），并输出自查报告。安装与用法见 `templates/README.md`。
 
 ### Anthropic 官方文档
 - **skill-authoring-best-practices** — 官方《Skill authoring best practices》。侧重简洁性、渐进式披露、自由度、工作流、评测驱动开发、可执行脚本等工程化最佳实践。
