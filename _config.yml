@@ -14,5 +14,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - templates/README.md
+  - templates/writing-skills-guide/   # skill 源文件目录，只需在 GitHub 可见/可 cp，不单独发页
 
 # 站点相对路径由 GitHub Pages 自动注入，无需手写 baseurl

@@ -14,7 +14,7 @@ title: Skill 触发与调优调研
 - **[🚀 上手指南：在你的 AI 工具里落地](setup.html)**
   一段话让任意 AI 工具自动按本报告标准帮你生成/优化 skill。
 
-- **[📦 模板：写 skill 的写前/写后指南](https://github.com/hedy-6/skill-triggering-research/tree/main/templates)**
+- **[📦 写 skill 的写前/写后指南 skill](guide.html)**
   给专业者的成品 skill，装进 AI 后说"生成/优化/调试一个 XX skill"，按写前→写后两阶段引导 + 自查报告。
 
 - **[Skill 触发与调优调研报告](report.html)**
