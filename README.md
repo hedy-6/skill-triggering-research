@@ -35,7 +35,7 @@ skill-triggering-research/
 ## 各文件说明
 
 ### 主产出：调研报告
-- **skill触发与调优调研报告.md** — 唯一主产出。以 Claude Skill 为主线，讲透"触发（第二、三章）/ 可用（第四章）/ 可靠（第五~七章）"三关。全程用**社区爆火 skill 真实样本**佐证，含落地检查清单。**先读这份。**
+- **skill触发与调优调研报告.md** — 唯一主产出。以 Claude Skill 为主线，讲透"触发（第二、三章）/ 可用（第四章）/ 可靠（第五~七章）"三关，并补**评测驱动**（第八章，对照 Anthropic 官方 skill-creator）。全程用**社区爆火 skill 真实样本**佐证，含落地检查清单。**先读这份。**
 
 ### 成品模板：给专业者的生成器 skill
 - **templates/authoring-skills/SKILL.md** — 可直接安装的 skill。装进 AI 工具后，说"生成 / 优化一个 XX skill"即自动按报告标准产出 name/description/正文，并给出**三关自查报告**（触发+可用必查、可靠按类型展开）。安装与用法见 `templates/README.md`。

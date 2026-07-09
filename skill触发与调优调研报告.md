@@ -330,7 +330,40 @@ name: condition-based-waiting
 
 > 实测：对"输出形状错"的问题用禁令，反而比不给指引还糟。**禁令留了谈判空间（"别 X，除非…"）；配方没得谈——要么符合规定形状，要么不符合。** 且"除非…"的细微例外会重新打开谈判，把稳定的配方变回噪声。
 
-## 八、落地检查清单
+## 八、评测驱动：用数据验证，别靠感觉（对照 Anthropic 官方 skill-creator）
+
+前面七章教你**怎么写**，但写完怎么知道**真的好使**？靠肉眼看"结果对不对"会陷入一个困境：**流程没走完时，你分不清是 skill 写得烂，还是模型本身出错。** 解法是评测——把"感觉哪里不对"变成"触发率 60%、完成率 80%"这样的数字。
+
+Anthropic 官方的 **skill-creator**（一个"造 skill 的 skill"）把这套评测做成了可运行工具链，很值得对照学习：它写完 skill 后在 `evals/evals.json` 存真实测试用例，用脚本**同时跑 with-skill 和 baseline（无 skill 对照组）**、捕获 timing、派 grader/comparator/analyzer 三个 agent 打分与盲比、汇总成 benchmark、再用 HTML viewer 让人先审再自评。
+
+### 8.1 三个可量化指标 → 直接定位断在哪一关
+
+不必照搬它的 Python 全家桶，**核心方法可以纯用 subagent 复现**。给每个真实任务样本跑两组（with-skill / baseline），**每组各跑 5 次**（方差本身是指标），量化三个率：
+
+| 指标 | 低了说明哪一关坏 | 对应修法 |
+|---|---|---|
+| **触发率** | 触发关（description 写成工作流 / 关键词不够 / 欠触发） | 回第三章 |
+| **步骤完成率** | 可用关（正文歧义 / 太长 / 自由度不匹配） | 回第四章 |
+| **遵守率**（仅纪律型） | 可靠关（防绕过不够） | 回第五~七章 |
+
+**对照组是归因的关键：** baseline 也成功 → 这 skill 根本没起作用（先修触发，别修正文）；baseline 失败、with-skill 成功 → skill 有效；两组都卡同一步 → 那步有硬伤，或超出模型能力（换强/弱模型再跑可区分）。
+
+### 8.2 一条官方一线心法：故意"写强势"对抗欠触发
+
+skill-creator 明确指出：**模型天生倾向"不敢用" skill（undertriggering）**，所以它建议把 description 写得略"pushy（强势）"。这与第三章"铺满关键词"同向、更进一步：**若触发率偏低而 description 其实写对了，把它写得更强势**（`whenever…`、穷举更多动作），往往比继续抠措辞更有效。
+
+### 8.3 官方强、本报告强，恰好互补
+
+| 维度 | skill-creator（官方） | 本报告（源自 Superpowers） |
+|---|---|---|
+| **评测/量化** | ✅ 强：自动化闭环 + 对照组 + 计时 + viewer | ⚠️ 弱：本章即在补齐 |
+| **触发优化** | ✅ 强：生成 ~20 个触发/非触发查询自动调 | ✅ 强：黄金法则 + Do NOT 边界 |
+| **可靠/防绕过** | ⚠️ 弱：主要测能力/正确性，少对抗性压测 | ✅ 强：多重压力 + 借口对照 + 形式匹配 |
+| **依赖** | 重：Python + subagent + 浏览器 | 轻：纯方法论，可零依赖落地 |
+
+> **结论：** 官方擅长"评测驱动"、本报告擅长"纪律型防绕过"。**理想做法是两者叠加**——用官方的评测思路量化触发/完成率，用本报告的压测方法守住纪律型 skill 的遵守率。
+
+## 九、落地检查清单
 
 **第 1 步 · 先看失败：**
 - [ ] 在无 skill 情况下跑真实任务，逐字记录 agent 做错/做漏了什么
@@ -357,6 +390,11 @@ name: condition-based-waiting
 - [ ] 重测到"防弹"：最大压力下仍合规、且能引用 skill 章节
 - [ ] 用 Haiku / Sonnet / Opus 都测一遍（不同模型对指引详略需求不同）
 
+**第 6 步 · 评测（量化验证，见第八章）：**
+- [ ] 每个真实样本跑 with-skill 与 baseline 两组、各 5 次（对照组是归因关键）
+- [ ] 量化触发率 / 步骤完成率 / 遵守率，定位断在哪一关
+- [ ] "触发不了"时跑 description 优化：生成 ~20 个触发/非触发查询，据结果调（欠触发就写更强势）
+
 ---
 
 **一句话总结：** 写好一个 skill = 三关协同。**触发**靠 name + description **两个元数据一起做好**（name 先过硬约束、desc 只写"何时用"并铺满关键词）；**可用**靠正文简洁 + 渐进式披露 + 匹配自由度；**可靠**靠"给流程文档做 TDD"——先看 subagent 在多重压力下失败，再针对性堵每一个具体借口，并用权威/承诺/社会认同等说服原则把规则做成防弹。**别只盯着 description。**
@@ -367,6 +405,7 @@ name: condition-based-waiting
 
 **机制文档（2026-07-07 联网核实）：**
 - Anthropic 官方《Skill authoring best practices》：https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- Anthropic 官方 `skill-creator`（评测驱动的"造 skill 的 skill"）：https://github.com/anthropics/skills/tree/main/skills/skill-creator
 
 **方法论：**
 - Superpowers `writing-skills` skill 及其附属文档：`anthropic-best-practices.md`、`testing-skills-with-subagents.md`、`persuasion-principles.md`
